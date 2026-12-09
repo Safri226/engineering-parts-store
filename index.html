@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fitwell Engineering Supply</title>
+<meta name="claude:search" content="An online store for engineering parts: fasteners, bearings, gears, linear motion, pneumatics and electrical components. Visitors browse by category, search by name or part number, view specs, add to a cart and place an order without payment. Styled like a technical drawing sheet; similar to an industrial supplies catalogue.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef2f5;--surface:#fff;--ink:#12202e;--muted:#5a6b7b;--line:#c5d0da;--blue:#1d4f7c;--accent:#f0b400;--accent-ink:#2a2000;--ok:#1d7a4d;--grid:rgba(29,79,124,.07);
+--head:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;--body:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1822;--surface:#16232f;--ink:#e6edf3;--muted:#92a3b2;--line:#2b3c4b;--blue:#6fb0ea;--grid:rgba(111,176,234,.07);--accent-ink:#1a1400}}
+:root[data-theme="dark"]{--bg:#0e1822;--surface:#16232f;--ink:#e6edf3;--muted:#92a3b2;--line:#2b3c4b;--blue:#6fb0ea;--grid:rgba(111,176,234,.07);--accent-ink:#1a1400}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:2px solid var(--ink)}
+.bar{display:flex;align-items:center;gap:16px;padding:12px 0}
+.logo{font:700 24px/1 var(--head);letter-spacing:.2px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo i{width:26px;height:26px;border:3px solid var(--blue);border-radius:50%;display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:4px;background:var(--accent);border-radius:50%}
+.search{flex:1;min-width:0}
+.search input{width:100%;padding:10px 14px;border:1.5px solid var(--line);background:var(--bg);border-radius:4px}
+.cartbtn{background:var(--ink);color:var(--surface);border:0;border-radius:4px;padding:10px 16px;font-weight:600;white-space:nowrap}
+.cartbtn b{background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:1px 8px;margin-left:6px}
+.hero{padding:40px 0 20px}
+.hero h1{font:700 clamp(34px,6vw,60px)/1.02 var(--head);margin:0 0 12px;max-width:16ch}
+.hero p{margin:0;max-width:56ch;color:var(--muted);font-size:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+.tag{border:1.5px solid var(--ink);background:var(--surface);padding:6px 14px;border-radius:3px;font-weight:500}
+.tag[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 16px;color:var(--muted)}
+.tools select{background:var(--surface);border:1.5px solid var(--line);padding:6px 10px;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding-bottom:48px}
+.card{background:var(--surface);border:1.5px solid var(--ink);border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
+.art{background:var(--bg);border-bottom:1.5px solid var(--ink);color:var(--blue);padding:14px;cursor:pointer;display:block;width:100%;border-left:0;border-right:0;border-top:0}
+.art svg{width:100%;height:120px;display:block}
+.cb{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.sku{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cb h3{margin:0;font:600 20px/1.15 var(--head);cursor:pointer}
+.sp{margin:0;color:var(--muted);font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.price{font:700 22px var(--head)}
+.stock{font-size:13px;color:var(--ok);font-weight:600}
+.stock.low{color:#b5540a}
+.add{background:var(--accent);color:var(--accent-ink);border:1.5px solid var(--ink);border-radius:3px;padding:8px 14px;font-weight:600}
+.add:active{transform:translateY(1px)}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--muted)}
+footer{border-top:2px solid var(--ink);background:var(--surface);padding:20px 0;color:var(--muted);font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(10,20,30,.55);z-index:20;display:none}
+.ov.open{display:block}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--surface);border-left:2px solid var(--ink);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1.5px solid var(--line)}
+.dh h2{margin:0;font:700 26px var(--head)}
+.x{background:none;border:1.5px solid var(--line);border-radius:3px;width:36px;height:36px;font-size:20px;line-height:1}
+.db{flex:1;overflow:auto;padding:12px 20px}
+.df{padding:16px 20px;border-top:1.5px solid var(--line)}
+.li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.li strong{font:600 17px var(--head)}
+.qty{display:inline-flex;border:1.5px solid var(--line);border-radius:3px;align-items:center}
+.qty button{background:none;border:0;width:30px;height:30px;font-size:18px}
+.qty span{min-width:28px;text-align:center}
+.rm{background:none;border:0;color:var(--muted);text-decoration:underline;padding:0;font-size:14px}
+.tot{display:flex;justify-content:space-between;font:700 22px var(--head);margin-bottom:12px}
+.btn{width:100%;background:var(--ink);color:var(--surface);border:0;border-radius:4px;padding:12px;font-weight:600;font-size:17px}
+.btn.alt{background:var(--accent);color:var(--accent-ink);border:1.5px solid var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.fld{display:grid;gap:4px;margin-bottom:12px}
+.fld label{font-size:14px;font-weight:600}
+.fld input{padding:10px;border:1.5px solid var(--line);background:var(--bg);border-radius:4px;width:100%}
+.err{color:#c0392b;font-size:13px;min-height:1em}
+.modal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,94%);max-height:90%;overflow:auto;background:var(--surface);border:2px solid var(--ink);border-radius:4px}
+.md{display:grid;grid-template-columns:1fr 1fr}
+.md .art{cursor:default;border:0;border-right:1.5px solid var(--ink);display:flex;align-items:center}
+.md .art svg{height:220px}
+.mi{padding:20px}
+.mi h2{font:700 30px/1.1 var(--head);margin:4px 0 12px}
+table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:15px}
+td{padding:6px 0;border-bottom:1px solid var(--line)}
+td:first-child{color:var(--muted);width:45%}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 18px;border-radius:4px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.done{text-align:center;padding:30px 10px}
+.done h3{font:700 28px var(--head);margin:8px 0}
+@media (max-width:640px){.bar{flex-wrap:wrap}.search{order:3;flex-basis:100%}.md{grid-template-columns:1fr}.md .art{border-right:0;border-bottom:1.5px solid var(--ink)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="logo"><i></i>Fitwell Engineering Supply</div>
+<div class="search"><input id="q" type="search" placeholder="Search by name, part number or size" aria-label="Search parts"></div>
+<button class="cartbtn" id="cartBtn">Cart<b id="cnt">0</b></button>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+<h1>Precision parts, ready to ship.</h1>
+<p>Fasteners, bearings, gears, linear motion, pneumatics and electrical components. Every listing shows the specs you need to specify it.</p>
+<div class="tags" id="tags" role="group" aria-label="Categories"></div>
+</section>
+<div class="tools"><span id="count"></span><label>Sort <select id="sort"><option value="n">Name</option><option value="pa">Price, low to high</option><option value="pd">Price, high to low</option></select></label></div>
+<div class="grid" id="grid"></div>
+</main>
+<footer><div class="wrap">Fitwell Engineering Supply. Prices in USD, excluding tax and shipping. Online payment is not connected yet: orders are recorded as requests.</div></footer>
+
+<div class="ov" id="cartOv"><aside class="drawer" role="dialog" aria-label="Cart">
+<div class="dh"><h2 id="dt">Your cart</h2><button class="x" id="closeCart" aria-label="Close cart">&times;</button></div>
+<div class="db" id="db"></div>
+<div class="df" id="df"></div>
+</aside></div>
+
+<div class="ov" id="prodOv"><div class="modal" role="dialog" aria-label="Part details" id="modal"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const P=[
+{id:1,sku:"FS-HX-M8-40",n:"Hex bolt M8 × 40",c:"Fasteners",p:0.42,s:{Material:"A2 stainless steel",Thread:"M8 × 1.25",Length:"40 mm",Standard:"DIN 933"},st:2400,u:"each"},
+{id:2,sku:"FS-SC-M5-16",n:"Socket cap screw M5 × 16",c:"Fasteners",p:0.18,s:{Material:"12.9 alloy steel",Thread:"M5 × 0.8",Length:"16 mm",Standard:"ISO 4762"},st:5000,u:"each"},
+{id:3,sku:"FS-NY-M10",n:"Nyloc nut M10",c:"Fasteners",p:0.15,s:{Material:"Zinc-plated steel",Thread:"M10 × 1.5",Insert:"Nylon",Standard:"DIN 985"},st:18,u:"each"},
+{id:4,sku:"BR-6204-2RS",n:"Deep groove ball bearing 6204-2RS",c:"Bearings",p:6.9,s:{Bore:"20 mm",Outer:"47 mm",Width:"14 mm",Seal:"Rubber, both sides"},st:320,u:"each"},
+{id:5,sku:"BR-608-ZZ",n:"Miniature bearing 608-ZZ",c:"Bearings",p:1.45,s:{Bore:"8 mm",Outer:"22 mm",Width:"7 mm",Seal:"Metal shield"},st:1500,u:"each"},
+{id:6,sku:"BR-PB-UCP205",n:"Pillow block UCP205",c:"Bearings",p:14.5,s:{Bore:"25 mm",Housing:"Cast iron",Mounting:"2-bolt base",Lubrication:"Grease nipple"},st:64,u:"each"},
+{id:7,sku:"GD-SP-M1-30",n:"Spur gear, module 1, 30 teeth",c:"Gears & drives",p:9.8,s:{Module:"1.0",Teeth:"30",Bore:"10 mm",Material:"C45 steel"},st:90,u:"each"},
+{id:8,sku:"GD-TB-GT2-200",n:"GT2 timing belt, 200 mm loop",c:"Gears & drives",p:3.2,s:{Pitch:"2 mm",Width:"6 mm",Length:"200 mm",Material:"Rubber, glass cord"},st:210,u:"each"},
+{id:9,sku:"GD-CP-L075",n:"Jaw coupling L075",c:"Gears & drives",p:7.6,s:{Bores:"6 mm to 8 mm",Outer:"25 mm",Spider:"Polyurethane",Torque:"1.5 N·m"},st:7,u:"each"},
+{id:10,sku:"LM-RL-HGR15-500",n:"Linear guide rail HGR15, 500 mm",c:"Linear motion",p:38,s:{Rail:"15 mm wide",Length:"500 mm",Material:"Hardened steel",Accuracy:"Normal grade"},st:42,u:"each"},
+{id:11,sku:"LM-BK-HGH15",n:"Carriage block HGH15",c:"Linear motion",p:22.5,s:{Fits:"HGR15 rail",Load:"11.3 kN dynamic",Preload:"Light",Type:"Flanged"},st:55,u:"each"},
+{id:12,sku:"LM-LS-SFU1605",n:"Ball screw SFU1605, 400 mm",c:"Linear motion",p:54,s:{Diameter:"16 mm",Lead:"5 mm",Length:"400 mm",Nut:"Single, flanged"},st:20,u:"each"},
+{id:13,sku:"PN-CY-SC50-100",n:"Pneumatic cylinder 50 × 100",c:"Pneumatics",p:41,s:{Bore:"50 mm",Stroke:"100 mm",Pressure:"1.0 MPa max",Port:"G1/4"},st:33,u:"each"},
+{id:14,sku:"PN-SV-4V210",n:"5/2 solenoid valve 24 V DC",c:"Pneumatics",p:17.9,s:{Function:"5/2 single coil",Coil:"24 V DC",Port:"G1/4",Pressure:"0.15 to 0.8 MPa"},st:75,u:"each"},
+{id:15,sku:"EL-RY-24DC-10A",n:"Power relay 24 V DC, 10 A",c:"Electrical",p:4.3,s:{Coil:"24 V DC",Contacts:"SPDT, 10 A",Mount:"DIN rail socket",Life:"100,000 cycles"},st:260,u:"each"},
+{id:16,sku:"EL-PS-24-100",n:"DIN rail power supply 24 V, 100 W",c:"Electrical",p:24,s:{Output:"24 V DC, 4.2 A",Input:"85 to 264 V AC",Efficiency:"89%",Protection:"Short circuit, overload"},st:48,u:"each"}
+];
+const CATS=["All",...new Set(P.map(p=>p.c))];
+const art={
+"Fasteners":'<rect x="22" y="28" width="30" height="34" rx="3"/><path d="M22 45h30M52 38h70v14H52M64 38v14M76 38v14M88 38v14M100 38v14M112 38v14"/>',
+"Bearings":'<circle cx="80" cy="45" r="38"/><circle cx="80" cy="45" r="14"/><circle cx="80" cy="16" r="6"/><circle cx="109" cy="45" r="6"/><circle cx="80" cy="74" r="6"/><circle cx="51" cy="45" r="6"/>',
+"Gears & drives":'<circle cx="80" cy="45" r="28"/><circle cx="80" cy="45" r="9"/><circle cx="80" cy="45" r="38" stroke-width="10" stroke-dasharray="7 7.2"/>',
+"Linear motion":'<rect x="10" y="62" width="140" height="12"/><path d="M10 68h140"/><rect x="48" y="30" width="64" height="30" rx="3"/><circle cx="62" cy="45" r="4"/><circle cx="98" cy="45" r="4"/>',
+"Pneumatics":'<rect x="22" y="26" width="76" height="38" rx="3"/><path d="M98 38h46v14H98M40 26v-8h10v8M70 26v-8h10v8"/>',
+"Electrical":'<rect x="34" y="20" width="92" height="52" rx="3"/><path d="M34 30h-14M34 60h-14M126 30h14M126 60h14"/><rect x="50" y="34" width="28" height="24"/><path d="M92 58l22-20"/>'
+};
+const svg=c=>`<svg viewBox="0 0 160 90" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${art[c]}</svg>`;
+const $=s=>document.querySelector(s);
+const money=v=>"$"+v.toFixed(2);
+let cat="All",cart={};
+try{cart=JSON.parse(localStorage.getItem("fitwell-cart")||"{}")}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem("fitwell-cart",JSON.stringify(cart))}catch(e){}};
+const byId=id=>P.find(p=>p.id==id);
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1800)}
+
+function tags(){$("#tags").innerHTML=CATS.map(c=>`<button class="tag" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("")}
+function list(){
+const q=$("#q").value.trim().toLowerCase(),s=$("#sort").value;
+let r=P.filter(p=>(cat==="All"||p.c===cat)&&(!q||(p.n+" "+p.sku+" "+Object.values(p.s).join(" ")).toLowerCase().includes(q)));
+r.sort((a,b)=>s==="pa"?a.p-b.p:s==="pd"?b.p-a.p:a.n.localeCompare(b.n));
+$("#count").textContent=r.length+(r.length===1?" part":" parts");
+$("#grid").innerHTML=r.length?r.map(p=>{const k=Object.entries(p.s).slice(0,2).map(e=>e[1]).join(", ");
+return `<article class="card"><button class="art" data-v="${p.id}" aria-label="View ${p.n}">${svg(p.c)}</button><div class="cb"><span class="sku">${p.sku}</span><h3 data-v="${p.id}">${p.n}</h3><p class="sp">${k}</p><span class="stock ${p.st<20?"low":""}">${p.st<20?"Only "+p.st+" left":"In stock"}</span><div class="row"><span class="price">${money(p.p)}</span><button class="add" data-a="${p.id}">Add to cart</button></div></div></article>`}).join(""):`<div class="empty">No parts match your search. Try a part number or clear the category filter.</div>`}
+
+function add(id,n=1){const p=byId(id),cur=cart[id]||0;
+if(cur+n>p.st){toast("Only "+p.st+" in stock");cart[id]=p.st}else{cart[id]=cur+n;toast("Added to cart")}
+save();count();if($("#cartOv").classList.contains("open"))drawCart()}
+function count(){$("#cnt").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+const total=()=>Object.entries(cart).reduce((a,[id,q])=>a+byId(id).p*q,0);
+
+function drawCart(mode){
+const ids=Object.keys(cart);$("#dt").textContent=mode==="co"?"Checkout":"Your cart";
+if(mode==="done")return;
+if(mode==="co"){
+$("#db").innerHTML=`<div class="fld"><label for="f1">Full name</label><input id="f1" autocomplete="name"><div class="err" id="e1"></div></div>
+<div class="fld"><label for="f2">Email</label><input id="f2" type="email" autocomplete="email"><div class="err" id="e2"></div></div>
+<div class="fld"><label for="f3">Phone</label><input id="f3" type="tel" autocomplete="tel"></div>
+<div class="fld"><label for="f4">Delivery address</label><input id="f4" autocomplete="street-address"><div class="err" id="e4"></div></div>
+<p class="sp">${ids.length} item type${ids.length>1?"s":""}, ${money(total())} before tax and shipping. You will not be charged: payment is not set up yet.</p>`;
+$("#df").innerHTML=`<button class="btn alt" id="place">Place order</button><p style="margin:10px 0 0;text-align:center"><button class="rm" id="back">Back to cart</button></p>`;return}
+if(!ids.length){$("#db").innerHTML=`<div class="empty">Your cart is empty. Add parts from the catalogue to start an order.</div>`;$("#df").innerHTML=`<button class="btn" id="keep">Browse parts</button>`;return}
+$("#db").innerHTML=ids.map(id=>{const p=byId(id),q=cart[id];return `<div class="li"><div><strong>${p.n}</strong><div class="sku">${p.sku} · ${money(p.p)} each</div></div><div style="text-align:right"><strong>${money(p.p*q)}</strong></div>
+<div class="qty"><button data-m="${id}" aria-label="Decrease quantity">&minus;</button><span>${q}</span><button data-pl="${id}" aria-label="Increase quantity">+</button></div><div style="text-align:right"><button class="rm" data-r="${id}">Remove</button></div></div>`}).join("");
+$("#df").innerHTML=`<div class="tot"><span>Subtotal</span><span>${money(total())}</span></div><button class="btn" id="go">Continue to checkout</button>`}
+
+function openCart(m){$("#cartOv").classList.add("open");drawCart(m)}
+function view(id){const p=byId(id);
+$("#modal").innerHTML=`<div class="md"><div class="art">${svg(p.c)}</div><div class="mi"><div style="display:flex;justify-content:space-between"><span class="sku">${p.sku} · ${p.c}</span><button class="x" id="closeP" aria-label="Close">&times;</button></div><h2>${p.n}</h2>
+<span class="price">${money(p.p)}</span> <span class="sku">per ${p.u}</span>
+<table>${Object.entries(p.s).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join("")}<tr><td>Availability</td><td>${p.st} in stock</td></tr></table>
+<div style="display:flex;gap:10px;align-items:center"><div class="qty"><button id="mq-" aria-label="Decrease">&minus;</button><span id="mq">1</span><button id="mq+" aria-label="Increase">+</button></div><button class="add" style="flex:1;padding:11px" id="madd" data-id="${p.id}">Add to cart</button></div></div></div>`;
+$("#prodOv").classList.add("open")}
+
+document.addEventListener("click",e=>{
+const t=e.target,g=a=>t.closest("["+a+"]");
+let el;
+if(el=g("data-c")){cat=el.dataset.c;tags();list();return}
+if(el=g("data-a")){add(+el.dataset.a);return}
+if(el=g("data-v")){view(+el.dataset.v);return}
+if(t.id==="cartBtn"||t.closest("#cartBtn")){openCart();return}
+if(t.id==="closeCart"||t.id==="cartOv"||t.id==="keep"){$("#cartOv").classList.remove("open");return}
+if(t.id==="closeP"||t.id==="prodOv"){$("#prodOv").classList.remove("open");return}
+if(t.id==="mq+"){const s=$("#mq");s.textContent=Math.min(99,+s.textContent+1);return}
+if(t.id==="mq-"){const s=$("#mq");s.textContent=Math.max(1,+s.textContent-1);return}
+if(t.id==="madd"){add(+t.dataset.id,+$("#mq").textContent);$("#prodOv").classList.remove("open");return}
+if(el=g("data-pl")){add(+el.dataset.pl);return}
+if(el=g("data-m")){const id=el.dataset.m;cart[id]--;if(cart[id]<1)delete cart[id];save();count();drawCart();return}
+if(el=g("data-r")){delete cart[el.dataset.r];save();count();drawCart();return}
+if(t.id==="go"){drawCart("co");return}
+if(t.id==="back"){drawCart();return}
+if(t.id==="place"){place();return}
+if(t.id==="fin"){$("#cartOv").classList.remove("open");return}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#cartOv").classList.remove("open");$("#prodOv").classList.remove("open")}});
+
+function place(){
+const v=i=>$("#"+i).value.trim();let ok=true;
+const set=(i,m)=>{$("#"+i).textContent=m;if(m)ok=false};
+set("e1",v("f1")?"":"Enter your name.");
+set("e2",/^\S+@\S+\.\S+$/.test(v("f2"))?"":"Enter a valid email address.");
+set("e4",v("f4")?"":"Enter a delivery address.");
+if(!ok)return;
+const no="FW-"+Date.now().toString().slice(-6),amt=money(total()),em=v("f2");
+cart={};save();count();
+$("#dt").textContent="Order placed";
+$("#db").innerHTML=`<div class="done"><h3>Order ${no} received</h3><p>Total ${amt}. We have recorded your request and will email a confirmation and payment details to the address you entered.</p></div>`;
+$("#df").innerHTML=`<button class="btn" id="fin">Continue browsing</button>`}
+
+$("#q").addEventListener("input",list);$("#sort").addEventListener("change",list);
+tags();list();count();
+</script>
+</body>
+</html>
